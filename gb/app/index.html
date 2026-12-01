@@ -169,6 +169,12 @@ body { padding-top: env(safe-area-inset-top, 0px); -webkit-tap-highlight-color: 
 .mail { font: 600 16px var(--f-body); user-select: all; -webkit-user-select: all; }
 #fDate { margin-top: 6px; }
 .seg button { padding-inline: 4px; }
+/* typing hints under the flight number */
+.sug { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 0; }
+.sug:empty { display: none; }
+.sug .who { font-size: 13px; color: var(--muted); font-weight: 600; margin-inline-end: 4px; }
+.sug button { border: 1px solid var(--line); background: var(--chip); color: var(--ink); font: 600 14px var(--f-body); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.sug button small { color: var(--muted); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -946,7 +952,8 @@ const tm = x => x && (x.local || x.utc) || '';
 const side = m => m ? { i: m.airport && m.airport.iata || '', nm: m.airport && (m.airport.municipalityName || m.airport.shortName || m.airport.name) || '', s: tm(m.scheduledTime), r: tm(m.revisedTime), p: tm(m.predictedTime), w: tm(m.runwayTime), t: m.terminal || '', g: m.gate || '', b: m.baggageBelt || '' } : { i: '', s: '' };
 // one leg as the app keeps it (short keys, so many flights fit in the phone's storage)
 const legOf = f => ({ n: f.number, st: f.status || 'Unknown', al: f.airline && f.airline.name || '', ai: f.airline && f.airline.icao || '', cs: (f.callSign || '').replace(/\s+/g, ''), reg: f.aircraft && f.aircraft.reg || '', m: f.aircraft && f.aircraft.model || '', d: side(f.departure), a: side(f.arrival) });
-const normNo = x => { const m = (x || '').toUpperCase().replace(/[\s-]+/g, '').match(/^([A-Z0-9]{2}|[A-Z]{3})(\d{1,4}[A-Z]?)$/); return m && !/^\d+$/.test(m[1]) ? m[1] + m[2] : null; };
+// any dash, space, dot or slash between letters and digits is fine (tickets and phones use U+2011, en dash, NBSP…); a leading 0 in the number too (PC 0386)
+const normNo = x => { const m = (x || '').normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^([A-Z0-9]{2}|[A-Z]{3})0*(\d{1,4}[A-Z]?)$/); return m && !/^\d+$/.test(m[1]) ? m[1] + m[2] : null; };
 const nice = n => n.replace(/^([A-Z0-9]{2,3}?)(\d)/, '$1 $2');
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 async function flightOn(n, date) {
@@ -1007,6 +1014,12 @@ async function planeNow(l) {
 // ---------- a flight typed from the ticket: no data units, status from the aircraft's own signal ----------
 // airline code on the ticket (IATA) -> radio call sign prefix (ICAO), for the airlines travellers meet most
 const ICAO = {LH:'DLH',OS:'AUA',LX:'SWR',SN:'BEL',EW:'EWG',EN:'DLA',LO:'LOT',OK:'CSA',AF:'AFR',KL:'KLM',BA:'BAW',IB:'IBE',VY:'VLG',UX:'AEA',I2:'IBS',TP:'TAP',AZ:'ITY',SK:'SAS',AY:'FIN',FI:'ICE',FR:'RYR',U2:'EZY',W6:'WZZ',V7:'VOE',HV:'TRA',TO:'TVF',DE:'CFG',X3:'TUI',BY:'TOM',LS:'EXS','2L':'OAW',WK:'EDW',EI:'EIN',LG:'LGL',BT:'BTI',RO:'ROT',JU:'ASL',OU:'CTN',FB:'LZB',A3:'AEE',OA:'OAL',TK:'THY',PC:'PGT',VF:'TKJ',XQ:'SXS',PS:'AUI',SU:'AFL',J2:'AHY',KC:'KZR',HY:'UZB',EK:'UAE',QR:'QTR',EY:'ETD',FZ:'FDB',G9:'ABY',SV:'SVA',GF:'GFA',WY:'OMA',KU:'KAC',J9:'JZR',MS:'MSR',RJ:'RJA',LY:'ELY',ET:'ETH',KQ:'KQA',SA:'SAA',AT:'RAM',DL:'DAL',AA:'AAL',UA:'UAL',AC:'ACA',WS:'WJA',B6:'JBU',WN:'SWA',AS:'ASA',NK:'NKS',F9:'FFT',AM:'AMX',LA:'LAN',AV:'AVA',CM:'CMP',G3:'GLO',AD:'AZU',QF:'QFA',VA:'VOZ',NZ:'ANZ',SQ:'SIA',CX:'CPA',JL:'JAL',NH:'ANA',KE:'KAL',OZ:'AAR',CA:'CCA',MU:'CES',CZ:'CSN',HU:'CHH','3U':'CSC',MF:'CXA',CI:'CAL',BR:'EVA',TG:'THA',MH:'MAS',GA:'GIA',VN:'HVN',AI:'AIC','6E':'IGO',PR:'PAL','5J':'CEB',AK:'AXM'};
+// airline names for the hint under the number field (local, costs no data units)
+const AIRLINE = {LH:'Lufthansa',OS:'Austrian',LX:'SWISS',SN:'Brussels Airlines',EW:'Eurowings',EN:'Air Dolomiti',LO:'LOT',OK:'Czech Airlines',AF:'Air France',KL:'KLM',BA:'British Airways',IB:'Iberia',VY:'Vueling',UX:'Air Europa',I2:'Iberia Express',TP:'TAP Air Portugal',AZ:'ITA Airways',SK:'SAS',AY:'Finnair',FI:'Icelandair',FR:'Ryanair',U2:'easyJet',W6:'Wizz Air',V7:'Volotea',HV:'Transavia',TO:'Transavia France',DE:'Condor',X3:'TUIfly',BY:'TUI Airways',LS:'Jet2',
+  '2L':'Helvetic',WK:'Edelweiss',EI:'Aer Lingus',LG:'Luxair',BT:'airBaltic',RO:'TAROM',JU:'Air Serbia',OU:'Croatia Airlines',FB:'Bulgaria Air',A3:'Aegean',OA:'Olympic Air',TK:'Turkish Airlines',PC:'Pegasus',VF:'AJet',XQ:'SunExpress',PS:'UIA',SU:'Aeroflot',J2:'AZAL',KC:'Air Astana',HY:'Uzbekistan Airways',EK:'Emirates',QR:'Qatar Airways',EY:'Etihad',FZ:'flydubai',G9:'Air Arabia',SV:'Saudia',GF:'Gulf Air',WY:'Oman Air',KU:'Kuwait Airways',J9:'Jazeera Airways',
+  MS:'EgyptAir',RJ:'Royal Jordanian',LY:'El Al',ET:'Ethiopian',KQ:'Kenya Airways',SA:'South African',AT:'Royal Air Maroc',DL:'Delta',AA:'American',UA:'United',AC:'Air Canada',WS:'WestJet',B6:'JetBlue',WN:'Southwest',AS:'Alaska',NK:'Spirit',F9:'Frontier',AM:'Aeromexico',LA:'LATAM',AV:'Avianca',CM:'Copa',G3:'GOL',AD:'Azul',QF:'Qantas',VA:'Virgin Australia',NZ:'Air New Zealand',SQ:'Singapore Airlines',CX:'Cathay Pacific',
+  JL:'JAL',NH:'ANA',KE:'Korean Air',OZ:'Asiana',CA:'Air China',MU:'China Eastern',CZ:'China Southern',HU:'Hainan Airlines','3U':'Sichuan Airlines',MF:'XiamenAir',CI:'China Airlines',BR:'EVA Air',TG:'Thai',MH:'Malaysia Airlines',GA:'Garuda Indonesia',VN:'Vietnam Airlines',AI:'Air India','6E':'IndiGo',PR:'Philippine Airlines','5J':'Cebu Pacific',AK:'AirAsia'};
+const airlineOf = n => { const c = n.slice(0, 2), i = Object.keys(ICAO).find(k => ICAO[k] === n.slice(0, 3)); return /^[A-Z]{3}\d/.test(n) && i ? AIRLINE[i] : AIRLINE[c] || ''; };
 const csOf = n => { const m = n.match(/^([A-Z0-9]{2})(\d{1,4})([A-Z]?)$/); return m && ICAO[m[1]] ? ICAO[m[1]] + m[2] + m[3] : /^[A-Z]{3}\d/.test(n) ? n : ''; };
 // countries with several zones, where the nearest main city can mislead: the zone of their busiest airports
 const APZ = {};
@@ -1321,7 +1334,7 @@ function openAdd(prefill = '', date = '', go = false) {
   const chip = (dd, lbl) => `<button type="button" data-d="${dd}" aria-pressed="${dd === day}">${lbl}</button>`;
   const d0 = new Date(), d1 = new Date(now() + 864e5), dm = new Date(now() - 864e5);
   openSheet(`<div class="sh-head"><h3>${t().addTitle}</h3><button class="x" type="button" aria-label="×">×</button></div>
-    <div class="field"><label for="fNo">${t().flightNo}</label><input id="fNo" autocomplete="off" autocapitalize="characters" enterkeyhint="search" placeholder="LH 1234" value="${prefill}"></div>
+    <div class="field"><label for="fNo">${t().flightNo}</label><input id="fNo" autocomplete="off" autocapitalize="characters" enterkeyhint="search" placeholder="LH 1234" value="${prefill}"><div class="sug" id="fSug"></div></div>
     <div class="field"><label>${t().date}</label><div class="seg" id="fDay">${chip(ymd(dm), t().yesterday)}${chip(ymd(d0), t().today)}${chip(ymd(d1), t().tomorrow)}<button type="button" id="fOther" aria-pressed="false">${t().otherDay}</button></div>
       <input type="date" id="fDate" class="search" value="${day}" hidden></div>
     <div class="field"><label>${t().whose}</label><div class="seg" id="fWho"><button type="button" aria-pressed="true">${t().mineS}</button><button type="button" aria-pressed="false">${t().friendS}</button></div></div>
@@ -1345,6 +1358,7 @@ function openAdd(prefill = '', date = '', go = false) {
     $('fGo').disabled = false;
     if (!$('fOut')) return;
     if (!legs.length) { out.innerHTML = `<p class="note">${t().notFound(nice(n), dayName(day))}</p>`; offerTicket(n); return; }
+    ls.set('gb-recent', [n, ...ls.get('gb-recent', []).filter(x => x !== n)].slice(0, 8));
     const prefillNow = $('fNo').value, w = who();
     out.innerHTML = `<h2>${legs.length > 1 ? t().pickLeg : t().found}</h2><div class="board days" id="fDays">${legs.map((l, i) => { const s = lstate(l), on = TRK.some(x => x.n === n && x.date === day && x.l && x.l.d.i === l.d.i);
       return `<div class="r pick" role="button" tabindex="0" data-i="${i}"><span class="t">${tHM(l.d.s)}</span><span class="c">${l.d.i} ${arrow()} ${l.a.i} · ${apName(l.a.i)}</span><span class="s ${pillCls(s)}">${s.pill}</span><button type="button" class="plus" aria-label="${t().track}" ${on ? 'disabled' : ''}>${on ? '✓' : '+'}</button></div>`; }).join('')}</div>
@@ -1385,6 +1399,19 @@ function openAdd(prefill = '', date = '', go = false) {
   };
   $('fGo').onclick = search;
   $('fNo').onkeydown = e => { if (e.key === 'Enter') search(); };
+  // as you type: the airline's name, your own recent and tracked numbers that fit, airline names that start with the letters typed
+  const suggest = () => {
+    const raw = $('fNo').value.normalize('NFKC').toUpperCase(), q = raw.replace(/[^A-Z0-9]/g, ''), n = normNo(raw), box = $('fSug'); if (!box) return;
+    const mine = [...new Set([...ls.get('gb-recent', []), ...TRK.map(x => x.n)].map(normNo).filter(Boolean))].filter(x => !q || (x.startsWith(q) && x !== n)).slice(0, 5);
+    const words = raw.replace(/[^A-Z ]/g, '').trim(), byName = words.length >= 3 && !n ? Object.keys(AIRLINE).filter(k => AIRLINE[k].toUpperCase().startsWith(words)).slice(0, 4) : [];
+    const name = n ? airlineOf(n) : q.length >= 2 && AIRLINE[q.slice(0, 2)] && !/^[A-Z]{3}/.test(q) ? AIRLINE[q.slice(0, 2)] : '';
+    box.innerHTML = (name ? `<span class="who">${name}${n ? ' · ' + nice(n) : ''}</span>` : '') +
+      mine.map(x => `<button type="button" data-n="${x}">${nice(x)}${airlineOf(x) ? ' <small>' + airlineOf(x) + '</small>' : ''}</button>`).join('') +
+      byName.map(k => `<button type="button" data-c="${k}">${AIRLINE[k]} <small>${k}</small></button>`).join('');
+    box.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { $('fNo').value = nice(b.dataset.n); suggest(); search(); });
+    box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { $('fNo').value = b.dataset.c + ' '; $('fNo').focus(); suggest(); });
+  };
+  $('fNo').oninput = suggest; suggest();
   if (go && prefill) search(); else setTimeout(() => { if ($('fNo') && !prefill) $('fNo').focus(); }, 60);
 }
 
