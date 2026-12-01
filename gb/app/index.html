@@ -152,7 +152,7 @@ button.r { cursor: pointer; } button.r:hover { background: var(--chip); }
 .welcome ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .welcome li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; color: var(--muted); font-size: 15px; }
 .welcome li .pic { width: 20px; height: 20px; color: var(--accent); margin: 0; }
-.fakeinput { text-align: start; font: 600 18px var(--f-display); letter-spacing: .03em; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; cursor: text; }
+.fakeinput { width: 100%; box-sizing: border-box; text-align: start; font: 600 18px var(--f-display); letter-spacing: .03em; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; cursor: text; }
 .btn.near { display: grid; gap: 2px; text-align: start; } .btn.near small { font-weight: 400; color: var(--muted); font-size: 13px; }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(130px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 12px; font-size: 14px; z-index: 20; max-width: calc(100% - 32px); }
 .empty { color: var(--muted); font-size: 14px; padding: 6px 2px; }
@@ -177,6 +177,8 @@ body { padding-top: env(safe-area-inset-top, 0px); -webkit-tap-highlight-color: 
 .sug button small { color: var(--muted); font-weight: 500; }
 .ext { display: flex; flex-wrap: wrap; gap: 8px; }
 .ext .btn { flex: 1 1 140px; text-align: center; text-decoration: none; }
+.fakeinput::placeholder { color: var(--muted); }
+.wrow { display: flex; gap: 8px; } .wrow .fakeinput { flex: 1; min-width: 0; } .wrow .btn { flex: none; padding-inline: 16px; }
 </style>
 </head>
 <body>
@@ -1198,8 +1200,12 @@ function renderFlights() {
     // nothing tracked yet: one short welcome with the number field, no tour and no permission prompts
     const w = document.createElement('div'); w.className = 'welcome';
     w.innerHTML = `<h3>${t().wTitle}</h3><ul><li>${icDep}<span>${t().w1}</span></li>${CFG.web ? '' : `<li><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l4 2.4-.8 1.3L11 13V7z"/></svg><span>${t().w2}</span></li>`}<li><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 2 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg><span>${t().w3b}</span></li></ul>
-      <button type="button" class="fakeinput" id="wAdd">${t().wInput}</button>${CFG.web ? `<p class="note">${t().webNote}</p>` : ''}`;
-    box.append(w); w.querySelector('#wAdd').onclick = () => openAdd();
+      <div class="wrow"><input class="fakeinput" id="wAdd" autocomplete="off" autocapitalize="characters" enterkeyhint="search" placeholder="${t().wInput}"><button type="button" class="btn primary" id="wGo" aria-label="${t().find}">${t().find}</button></div>${CFG.web ? `<p class="note">${t().webNote}</p>` : ''}`;
+    box.append(w); const wi = w.querySelector('#wAdd');
+    // a real field: Enter or the button opens the add sheet with the number and searches when it looks like a flight number
+    const wgo = () => { const v = wi.value.trim(); wi.value = ''; openAdd(v, '', !!normNo(v)); };
+    wi.onkeydown = e => { if (e.key === 'Enter') wgo(); };
+    w.querySelector('#wGo').onclick = wgo;
     const near = nearList().slice(0, 4);
     if (near.length) {
       h(t().wNear);
@@ -1351,7 +1357,7 @@ function openAdd(prefill = '', date = '', go = false) {
   const chip = (dd, lbl) => `<button type="button" data-d="${dd}" aria-pressed="${dd === day}">${lbl}</button>`;
   const d0 = new Date(), d1 = new Date(now() + 864e5), dm = new Date(now() - 864e5);
   openSheet(`<div class="sh-head"><h3>${t().addTitle}</h3><button class="x" type="button" aria-label="×">×</button></div>
-    <div class="field"><label for="fNo">${t().flightNo}</label><input id="fNo" autocomplete="off" autocapitalize="characters" enterkeyhint="search" placeholder="LH 1234" value="${prefill}"><div class="sug" id="fSug"></div></div>
+    <div class="field"><label for="fNo">${t().flightNo}</label><input id="fNo" autocomplete="off" autocapitalize="characters" enterkeyhint="search" placeholder="LH 1234" value="${String(prefill).replace(/[<>"&]/g, '')}"><div class="sug" id="fSug"></div></div>
     <div class="field"><label>${t().date}</label><div class="seg" id="fDay">${chip(ymd(dm), t().yesterday)}${chip(ymd(d0), t().today)}${chip(ymd(d1), t().tomorrow)}<button type="button" id="fOther" aria-pressed="false">${t().otherDay}</button></div>
       <input type="date" id="fDate" class="search" value="${day}" hidden></div>
     <div class="field"><label>${t().whose}</label><div class="seg" id="fWho"><button type="button" aria-pressed="true">${t().mineS}</button><button type="button" aria-pressed="false">${t().friendS}</button></div></div>
