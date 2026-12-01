@@ -22,19 +22,20 @@
 <body>
 <main>
   <h1>Gatebeam</h1>
-  <p class="date">Privacy Policy · effective November 22, 2026 · <a href="#de">Deutsch</a></p>
+  <p class="date">Privacy Policy · effective December 1, 2026 · <a href="#de">Deutsch</a></p>
   <hr>
 
   <p>Gatebeam is a flight tracker. It is built so that it does not need to know who you are.</p>
 
   <h2>What we collect</h2>
-  <p>Nothing. There is no account, no sign-in, no advertising, no analytics and no tracking. We receive no data from the app.</p>
+  <p>Nothing about you. There is no account, no sign-in, no advertising, no analytics and no tracking. The only thing that reaches us is the flight data request described below, without your name or any other personal data.</p>
 
   <h2>What stays on the device</h2>
-  <p>The flights you track, the names you give to friends' flights, favourite airports, the language and a small cache of flight data are stored only in the app's own storage on your device. Uninstalling the app deletes them.</p>
+  <p>The flights you track, the names you give to friends' flights, favourite airports, the language and a small cache of flight data are stored only in the app's own storage on your device. Uninstalling the app deletes them. In the browser version (calmappslab.com/gb/app/) the same data is kept only in your browser's local storage; clearing the site data deletes it.</p>
 
   <h2>Flight data services</h2>
-  <p>To show a flight or an airport board, the app asks AeroDataBox (aerodatabox.com, through RapidAPI) for that flight number and date or that airport code. To show where an aircraft is, it asks adsb.lol for the aircraft's registration or for the area around an airport. These requests contain no personal data. As with any internet request, these services see your device's IP address. Their own privacy policies apply.</p>
+  <p>To show a flight or an airport board, the app sends that flight number and date or that airport code to our small server (gatebeam-data, run by CalmAppsLab on Cloudflare Workers). The server asks AeroDataBox (aerodatabox.com, through RapidAPI) and keeps the answer for up to 20 hours so the next person asking about the same flight gets it without a new request. To show where an aircraft is, the app asks adsb.lol for the aircraft's registration or for the area around an airport. The browser version does not show aircraft positions.</p>
+  <p>These requests contain no personal data. As with any internet request, our server sees your device's IP address. It keeps the address only in memory, for at most one hour, to limit how many requests one device can make, and stores no profile. Cloudflare, which runs the server, may keep short technical logs for a few days. AeroDataBox sees only our server, not you; adsb.lol, asked directly by the Android app, sees your IP address. Their own privacy policies apply.</p>
 
   <h2>Location</h2>
   <p>Only when you tap "Airports near me", the app asks for your approximate location once and uses it on the device to sort the airport list. Your location is not stored and never sent anywhere.</p>
@@ -56,14 +57,15 @@
 
   <section id="de" lang="de" style="margin-top:56px">
     <h1>Datenschutzerklärung</h1>
-    <p class="date">gültig ab 22. November 2026</p>
+    <p class="date">gültig ab 1. Dezember 2026</p>
     <p>Gatebeam ist ein Flug-Tracker und muss nicht wissen, wer du bist.</p>
     <h2>Was wir sammeln</h2>
-    <p>Nichts. Kein Konto, keine Anmeldung, keine Werbung, keine Analyse, kein Tracking. Wir erhalten keine Daten von der App.</p>
+    <p>Nichts über dich. Kein Konto, keine Anmeldung, keine Werbung, keine Analyse, kein Tracking. Bei uns kommt nur die unten beschriebene Flugdaten-Anfrage an, ohne Namen oder andere personenbezogene Daten.</p>
     <h2>Was auf dem Gerät bleibt</h2>
-    <p>Verfolgte Flüge, Namen für Flüge von Freunden, Lieblingsflughäfen, Sprache und ein kleiner Zwischenspeicher mit Flugdaten liegen nur im Speicher der App auf deinem Gerät. Beim Deinstallieren werden sie gelöscht.</p>
+    <p>Verfolgte Flüge, Namen für Flüge von Freunden, Lieblingsflughäfen, Sprache und ein kleiner Zwischenspeicher mit Flugdaten liegen nur im Speicher der App auf deinem Gerät. Beim Deinstallieren werden sie gelöscht. In der Browserversion (calmappslab.com/gb/app/) liegen dieselben Daten nur im lokalen Speicher deines Browsers; Löschen der Websitedaten entfernt sie.</p>
     <h2>Flugdaten-Dienste</h2>
-    <p>Für einen Flug oder eine Flughafentafel fragt die App bei AeroDataBox (über RapidAPI) nach dieser Flugnummer und diesem Datum oder diesem Flughafencode. Für die Position eines Flugzeugs fragt sie bei adsb.lol nach dessen Kennzeichen oder nach der Umgebung eines Flughafens. Diese Anfragen enthalten keine personenbezogenen Daten. Wie bei jeder Internetanfrage sehen die Dienste die IP-Adresse deines Geräts.</p>
+    <p>Für einen Flug oder eine Flughafentafel schickt die App diese Flugnummer und dieses Datum oder diesen Flughafencode an unseren kleinen Server (gatebeam-data, betrieben von CalmAppsLab auf Cloudflare Workers). Der Server fragt bei AeroDataBox (über RapidAPI) und hält die Antwort bis zu 20 Stunden bereit, damit die nächste Anfrage zum selben Flug keine neue Abfrage braucht. Für die Position eines Flugzeugs fragt die App bei adsb.lol nach dessen Kennzeichen oder nach der Umgebung eines Flughafens. Die Browserversion zeigt keine Flugzeugpositionen.</p>
+    <p>Diese Anfragen enthalten keine personenbezogenen Daten. Wie bei jeder Internetanfrage sieht unser Server die IP-Adresse deines Geräts. Er hält sie nur im Arbeitsspeicher, höchstens eine Stunde, um die Zahl der Anfragen pro Gerät zu begrenzen, und legt kein Profil an. Cloudflare, das den Server betreibt, kann kurze technische Protokolle für einige Tage speichern. AeroDataBox sieht nur unseren Server, nicht dich; adsb.lol, das die Android-App direkt fragt, sieht deine IP-Adresse.</p>
     <h2>Standort</h2>
     <p>Nur wenn du „Flughäfen in der Nähe“ antippst, fragt die App einmal den ungefähren Standort ab und sortiert damit die Liste auf dem Gerät. Der Standort wird weder gespeichert noch gesendet.</p>
     <h2>Benachrichtigungen</h2>
