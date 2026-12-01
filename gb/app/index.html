@@ -873,6 +873,22 @@ Object.assign(T.ar, { adbSrc: 'بيانات الرحلات: AeroDataBox.', histB
 Object.assign(T.ja, { adbSrc: 'フライトデータ：AeroDataBox。', histBtn: '過去7日間を表示', webNote: 'ブラウザ版：フライトはこのブラウザにのみ保存されます。機体のライブ位置とリマインダーはアプリで使えます。', planeApp: '機体の現在地（ライブ）：アプリで確認できます。' });
 Object.assign(T.ko, { adbSrc: '항공편 데이터: AeroDataBox.', histBtn: '최근 7일 보기', webNote: '브라우저 버전: 항공편은 이 브라우저에만 저장돼요. 항공기 실시간 위치와 알림은 앱에서 볼 수 있어요.', planeApp: '항공기의 지금 위치(실시간): 앱에서 볼 수 있어요.' });
 Object.assign(T.zh, { adbSrc: '航班数据：AeroDataBox。', histBtn: '查看最近 7 天', webNote: '浏览器版：你的航班只保存在此浏览器中。飞机实时位置和提醒功能在应用中提供。', planeApp: '飞机现在的实时位置：请在应用中查看。' });
+// the browser version has no live aircraft positions, so its daily-limit note points to the ticket entry
+Object.assign(T.en, { todayWeb: 'Today\'s free gate and status checks are used up. More tomorrow. Meanwhile you can enter the flight from your ticket.' });
+Object.assign(T.ru, { todayWeb: 'Бесплатные проверки гейта и статуса на сегодня закончились. Завтра снова. А пока рейс можно ввести по билету.' });
+Object.assign(T.de, { todayWeb: 'Die kostenlosen Gate- und Statusabfragen für heute sind aufgebraucht. Morgen wieder. Bis dahin kannst du den Flug vom Ticket eingeben.' });
+Object.assign(T.fr, { todayWeb: 'Les vérifications gratuites de porte et de statut d\'aujourd\'hui sont épuisées. À demain. En attendant, vous pouvez saisir le vol depuis votre billet.' });
+Object.assign(T.es, { todayWeb: 'Las consultas gratuitas de puerta y estado de hoy se han agotado. Mañana, más. Mientras tanto puedes introducir el vuelo desde tu billete.' });
+Object.assign(T.it, { todayWeb: 'I controlli gratuiti di gate e stato di oggi sono finiti. Domani di nuovo. Intanto puoi inserire il volo dal biglietto.' });
+Object.assign(T.pt, { todayWeb: 'As consultas gratuitas de portão e status de hoje acabaram. Amanhã tem mais. Enquanto isso, você pode inserir o voo pela passagem.' });
+Object.assign(T.nl, { todayWeb: 'De gratis gate- en statuschecks voor vandaag zijn op. Morgen weer. Intussen kun je de vlucht van je ticket invoeren.' });
+Object.assign(T.pl, { todayWeb: 'Darmowe sprawdzenia bramki i statusu na dziś się skończyły. Jutro znowu. Na razie możesz wpisać lot z biletu.' });
+Object.assign(T.tr, { todayWeb: 'Bugünkü ücretsiz kapı ve durum sorguları bitti. Yarın yine. Bu arada uçuşu biletinden girebilirsin.' });
+Object.assign(T.uk, { todayWeb: 'Безкоштовні перевірки гейту і статусу на сьогодні закінчились. Завтра знову. А поки рейс можна ввести за квитком.' });
+Object.assign(T.ar, { todayWeb: 'انتهت عمليات التحقق المجانية من البوابة والحالة لهذا اليوم. المزيد غدًا. يمكنك حتى ذلك الحين إدخال الرحلة من تذكرتك.' });
+Object.assign(T.ja, { todayWeb: '本日の無料のゲート・ステータス確認は上限に達しました。また明日どうぞ。それまではチケットからフライトを入力できます。' });
+Object.assign(T.ko, { todayWeb: '오늘의 무료 게이트·상태 확인을 모두 사용했어요. 내일 다시 이용하세요. 그동안 탑승권 정보로 항공편을 입력할 수 있어요.' });
+Object.assign(T.zh, { todayWeb: '今天的免费登机口和状态查询已用完。明天再来。在此之前，你可以按机票输入航班。' });
 
 // ---------- platform, storage, data budget ----------
 // config.js is written by the build: { key: RapidAPI key, cap: AeroDataBox units one phone may use per month }
@@ -925,7 +941,7 @@ function adb(path, cost) {
   queue = p.catch(() => {}).then(() => new Promise(ok => setTimeout(ok, PROXY ? 0 : 1100)));
   return p;
 }
-const errText = e => e && e.message === 'today' ? t().today2 : e && e.message === 'quota' ? t().quota : e && e.message === 'nokey' ? t().noKey : t().netErr;
+const errText = e => e && e.message === 'today' ? (CFG.web ? t().todayWeb : t().today2) : e && e.message === 'quota' ? t().quota : e && e.message === 'nokey' ? t().noKey : t().netErr;
 const tm = x => x && (x.local || x.utc) || '';
 const side = m => m ? { i: m.airport && m.airport.iata || '', nm: m.airport && (m.airport.municipalityName || m.airport.shortName || m.airport.name) || '', s: tm(m.scheduledTime), r: tm(m.revisedTime), p: tm(m.predictedTime), w: tm(m.runwayTime), t: m.terminal || '', g: m.gate || '', b: m.baggageBelt || '' } : { i: '', s: '' };
 // one leg as the app keeps it (short keys, so many flights fit in the phone's storage)
