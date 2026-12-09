@@ -7,6 +7,7 @@
 <meta name="description" content="Kostenloser Rechner: Lohnt sich das KlimaTicket Österreich, das regionale KlimaTicket deines Bundeslandes oder doch Einzeltickets mit Vorteilscard? Deine Fahrten eintragen, Jahreskosten vergleichen. Unabhängig, ohne Anmeldung, auch auf Englisch.">
 <link rel="alternate" hreflang="de" href="https://calmappslab.com/ow/rechner.html">
 <link rel="alternate" hreflang="en" href="https://calmappslab.com/ow/rechner.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://calmappslab.com/ow/rechner.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fonts/barlow.css">
 <style>
@@ -212,7 +213,7 @@ try {
   if (u.get('vc')) S.vc = u.get('vc') === '1';
   if (u.get('t')) S.trips = u.get('t').split('~').map(x => { const [p, c, per, ins, rail, ...n] = x.split('*'); return { n: decodeURIComponent(n.join('*') || ''), p: +p || 0, c: +c || 0, per: +per || 0, in: ins !== '0', rail: rail !== '0' }; }).slice(0, 12);
 } catch (e) {}
-if (!T[S.l]) S.l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+if (!T[S.l]) S.l = 'de';
 if (!Array.isArray(S.trips) || !S.trips.length) S.trips = [{ n: '', p: 0, c: 5, per: 0, in: true, rail: true }];
 const L = () => T[S.l];
 const num = (x, d) => x.toLocaleString(L().locale, { minimumFractionDigits: d, maximumFractionDigits: d });
