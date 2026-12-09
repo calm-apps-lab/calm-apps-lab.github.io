@@ -7,6 +7,7 @@
 <meta name="description" content="Ein Fahrtenbuch, das sich fast von selbst führt: Fahrten erkennen, beruflich oder privat antippen, Kilometergeld ausrechnen, als PDF exportieren. Ohne Konto, alles auf dem Handy. In Entwicklung.">
 <link rel="alternate" hreflang="de" href="https://calmappslab.com/fb/">
 <link rel="alternate" hreflang="en" href="https://calmappslab.com/fb/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://calmappslab.com/fb/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
   :root { color-scheme: light dark; --ink: #17241f; --bg: #f1f4ef; --card: #ffffff; --muted: #56645d; --line: #d8e0d8; --accent: #c9862a; }
@@ -100,7 +101,7 @@ document.querySelectorAll('[data-i]').forEach(el => DE[el.dataset.i] = el.innerH
 const TITLE = { de: document.title, en: 'Kilometerwert: mileage log and allowance for Austria (in the works)' };
 let lang = '';
 try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('fb-lang') || ''; } catch (e) {}
-if (lang !== 'de' && lang !== 'en') lang = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+if (lang !== 'de' && lang !== 'en') lang = 'de';
 function setLang(l) {
   lang = l; try { localStorage.setItem('fb-lang', l); } catch (e) {}
   document.documentElement.lang = l; document.title = TITLE[l];
