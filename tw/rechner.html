@@ -7,6 +7,7 @@
 <meta name="description" content="Kostenloser Rechner: Lohnt sich das Freizeitticket Tirol oder die Snow Card Tirol für dich? Besuche eintragen, mit den Kassenpreisen 2026/27 vergleichen. Unabhängig, ohne Anmeldung. Auch auf Englisch.">
 <link rel="alternate" hreflang="de" href="https://calmappslab.com/tw/rechner.html">
 <link rel="alternate" hreflang="en" href="https://calmappslab.com/tw/rechner.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://calmappslab.com/tw/rechner.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fonts/barlow.css">
 <style>
@@ -247,7 +248,7 @@ try {
   if (u.get('t') === '0' || u.get('t') === '1') S.t = +u.get('t');
   if (u.get('lang') === 'de' || u.get('lang') === 'en') S.l = u.get('lang');
 } catch (e) {}
-if (!T[S.l]) S.l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+if (!T[S.l]) S.l = 'de';
 const $ = id => document.getElementById(id);
 const L = () => T[S.l];
 const num = (x, d) => x.toLocaleString(L().locale, { minimumFractionDigits: d, maximumFractionDigits: d });

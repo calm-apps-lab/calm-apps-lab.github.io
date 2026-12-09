@@ -7,6 +7,7 @@
 <meta name="description" content="Kostenloser Rechner: Lohnt sich das Deutschlandticket bei 66,80 € ab Januar 2027 für dich? Fahrten eintragen, mit Einzeltickets und deiner Monatskarte vergleichen. Unabhängig, ohne Anmeldung, auch auf Englisch.">
 <link rel="alternate" hreflang="de" href="https://calmappslab.com/tw/deutschlandticket-rechner.html">
 <link rel="alternate" hreflang="en" href="https://calmappslab.com/tw/deutschlandticket-rechner.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://calmappslab.com/tw/deutschlandticket-rechner.html">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fonts/barlow.css">
 <style>
@@ -197,7 +198,7 @@ try {
   if (u.get('m')) S.month = Math.max(0, parseFloat(u.get('m')) || 0);
   if (u.get('t')) S.trips = u.get('t').split('~').map(x => { const [p, c, per, far, ...n] = x.split('*'); return { n: decodeURIComponent(n.join('*') || ''), p: +p || 0, c: +c || 0, per: +per || 0, z: Math.min(2, Math.max(0, +far || 0)) }; }).slice(0, 12);
 } catch (e) {}
-if (!T[S.l]) S.l = /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+if (!T[S.l]) S.l = 'de';
 if (!Array.isArray(S.trips) || !S.trips.length) S.trips = [{ n: '', p: 0, c: 10, per: 0, z: 0 }];
 S.trips.forEach(x => { if (x.z == null) x.z = x.far ? 2 : 0; delete x.far; });
 const L = () => T[S.l];
