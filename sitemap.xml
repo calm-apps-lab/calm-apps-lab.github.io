@@ -1,17 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://calmappslab.com/</loc></url>
-  <url><loc>https://calmappslab.com/tw/</loc></url>
-  <url><loc>https://calmappslab.com/tw/rechner.html</loc></url>
-  <url><loc>https://calmappslab.com/ow/</loc></url>
-  <url><loc>https://calmappslab.com/ow/rechner.html</loc></url>
-  <url><loc>https://calmappslab.com/sw/</loc></url>
-  <url><loc>https://calmappslab.com/sw/calculator.html</loc></url>
-  <url><loc>https://calmappslab.com/pp/</loc></url>
-  <url><loc>https://calmappslab.com/pp/play/</loc></url>
-  <url><loc>https://calmappslab.com/sr/</loc></url>
-  <url><loc>https://calmappslab.com/gb/</loc></url>
-  <url><loc>https://calmappslab.com/gb/app/</loc></url>
-  <url><loc>https://calmappslab.com/dd/</loc></url>
-  <url><loc>https://calmappslab.com/dn/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://calmappslab.com/</loc><lastmod>2026-12-10</lastmod>
+  </url>
+  <url><loc>https://calmappslab.com/tw/</loc><lastmod>2026-12-10</lastmod>
+  </url>
+  <url><loc>https://calmappslab.com/tw/rechner.html</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://calmappslab.com/tw/rechner.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calmappslab.com/tw/rechner.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calmappslab.com/tw/rechner.html"/>
+  </url>
+  <url><loc>https://calmappslab.com/tw/rechner.html?lang=en</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://calmappslab.com/tw/rechner.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calmappslab.com/tw/rechner.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calmappslab.com/tw/rechner.html"/>
+  </url>
+  <url><loc>https://calmappslab.com/ow/</loc>
+  </url>
+  <url><loc>https://calmappslab.com/ow/rechner.html</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://calmappslab.com/ow/rechner.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calmappslab.com/ow/rechner.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calmappslab.com/ow/rechner.html"/>
+  </url>
+  <url><loc>https://calmappslab.com/ow/rechner.html?lang=en</loc><lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://calmappslab.com/ow/rechner.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://calmappslab.com/ow/rechner.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://calmappslab.com/ow/rechner.html"/>
+  </url>
+  <url><loc>https://calmappslab.com/sw/</loc>
+  </url>
+  <url><loc>https://calmappslab.com/sw/calculator.html</loc>
+  </url>
+  <url><loc>https://calmappslab.com/pp/</loc><lastmod>2026-12-10</lastmod>
+  </url>
+  <url><loc>https://calmappslab.com/pp/play/</loc>
+  </url>
+  <url><loc>https://calmappslab.com/sr/</loc><lastmod>2026-12-10</lastmod>
+  </url>
+  <url><loc>https://calmappslab.com/gb/</loc><lastmod>2026-12-10</lastmod>
+  </url>
+  <url><loc>https://calmappslab.com/gb/app/</loc>
+  </url>
+  <url><loc>https://calmappslab.com/dd/</loc><lastmod>2026-12-10</lastmod>
+  </url>
+  <url><loc>https://calmappslab.com/dn/</loc><lastmod>2026-12-10</lastmod>
+  </url>
 </urlset>
