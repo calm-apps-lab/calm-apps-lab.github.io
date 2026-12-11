@@ -29,6 +29,9 @@
   ul.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   ul.list a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
   ul.list .a { font: 20px/1.6 "Geeza Pro", "Noto Naskh Arabic", "Amiri", serif; direction: rtl; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+  ul.list li { min-width: 0; }
+  ul.list a > span:first-child { flex: none; max-width: 55%; }
+  ul.list .a { min-width: 0; }
   .note { color: var(--muted); font-size: 15px; }
   @media (max-width: 520px) { .ar { font-size: 28px; } h1 { font-size: 28px; } ul.list .a { display: none; } }
 </style>
