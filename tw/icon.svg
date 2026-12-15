@@ -1,11 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 432"><rect width="432" height="432" rx="96" fill="#14232c"/>
-  <!-- a pass leaning slightly, a mountain on it and a green tick: "this pass is worth it" (adaptive icon foreground, safe zone in the middle) -->
-  <g transform="rotate(-8 216 216)">
-    <rect x="136" y="104" width="160" height="224" rx="18" fill="#ffffff"/>
-    <rect x="136" y="104" width="160" height="58" rx="18" fill="#2f9bd6"/><rect x="136" y="140" width="160" height="22" fill="#2f9bd6"/>
-    <path d="M150 300 L196 226 L222 262 L246 232 L282 300 Z" fill="#f08a1c"/>
-    <path d="M196 226 L208 244 L200 242 L192 248 L186 240 Z" fill="#ffffff"/>
-    <rect x="156" y="122" width="64" height="12" rx="6" fill="#ffffff" opacity=".9"/>
-  </g>
-  <circle cx="292" cy="296" r="42" fill="#2f8a5b"/><path d="M272 296 l14 14 l26 -28" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- two passes fanned out (front: Freizeitticket mode colours, back: Snow Card mode colours, both as used inside the app) and a green tick: "your pass is worth it" -->
+<defs><clipPath id="bk"><rect x="136" y="104" width="160" height="224" rx="18"/></clipPath></defs>
+<g transform="translate(0 -6)">
+<g transform="translate(36 -16) rotate(10 216 216)">
+ <g clip-path="url(#bk)">
+  <rect x="136" y="104" width="160" height="224" fill="#d8232a"/><rect x="136" y="104" width="160" height="58" fill="#ffffff"/>
+  <path d="M176 330 L230 236 L258 276 L282 246 L320 330 Z" fill="#ffffff"/>
+  <rect x="236" y="122" width="44" height="12" rx="6" fill="#d8232a" opacity=".85"/>
+ </g>
+</g>
+<g transform="translate(-28 8) rotate(-10 216 216)">
+ <rect x="136" y="104" width="160" height="224" rx="18" fill="#ffffff" stroke="#14232c" stroke-width="10" paint-order="stroke"/>
+ <rect x="136" y="104" width="160" height="58" rx="18" fill="#2f9bd6"/><rect x="136" y="140" width="160" height="22" fill="#2f9bd6"/>
+ <path d="M150 300 L196 226 L222 262 L246 232 L282 300 Z" fill="#f08a1c"/><path d="M196 226 L208 244 L200 242 L192 248 L186 240 Z" fill="#ffffff"/>
+ <rect x="156" y="122" width="64" height="12" rx="6" fill="#ffffff" opacity=".9"/>
+</g>
+<circle cx="276" cy="314" r="44" fill="#2f8a5b" stroke="#14232c" stroke-width="8"/><path d="M256 314 l14 14 l26 -28" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
 </svg>
