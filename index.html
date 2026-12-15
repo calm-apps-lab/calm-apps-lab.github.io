@@ -86,19 +86,52 @@
   .who p { margin: 0; max-width: 62ch; }
   .trybtn svg { flex: none; }
   a { color: inherit; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+
+  /* topic filter: one row of chips that stays under the thumb while scrolling */
+  .filter { position: sticky; top: 0; z-index: 5; margin: -18px -20px -10px; padding: 10px 20px; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: box-shadow .2s; }
+  .filter.stuck { box-shadow: 0 1px 0 var(--line); }
+  .chips-bar { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+  .chips-bar::-webkit-scrollbar { display: none; }
+  .chips-bar button { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .15s; }
+  .chips-bar button svg { width: 16px; height: 16px; fill: var(--gold); transition: fill .2s; }
+  .chips-bar button .n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chips-bar button:hover { border-color: var(--gold); }
+  .chips-bar button:active { transform: scale(.96); }
+  .chips-bar button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .chips-bar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chips-bar button[aria-pressed="true"] svg { fill: var(--gold); }
+  .chips-bar button[aria-pressed="true"] .n { color: inherit; opacity: .7; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+  /* cards lift a little under the mouse */
+  @media (hover: hover) { .feat, .row { transition: transform .2s, box-shadow .2s; } .feat:hover, .row:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgb(0 0 0 / .08); } }
+  /* browsers without view transitions: cards that come back fade up */
+  .in { animation: fin .32s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes fin { from { opacity: 0; transform: translateY(8px) scale(.985); } }
+  ::view-transition-group(*) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+  @media (prefers-reduced-motion: reduce) { .in { animation: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } .feat, .row, .chips-bar button { transition: none; } }
 </style>
 </head>
 <body>
 <div class="hero-band"><div class="wrap"><div class="hero"><div class="sky" aria-hidden="true"><i style="left:6%;top:22%;width:3.0px;height:3.0px;animation-delay:0s;animation-duration:4.0s"></i><i style="left:14%;top:70%;width:2.4px;height:2.4px;animation-delay:1.8s;animation-duration:5.3s"></i><i style="left:24%;top:38%;width:2.2px;height:2.2px;animation-delay:3.1s;animation-duration:6.6s"></i><i style="left:31%;top:86%;width:2.8px;height:2.8px;animation-delay:0.9s;animation-duration:7.9s"></i><i style="left:44%;top:14%;width:2.2px;height:2.2px;animation-delay:2.4s;animation-duration:4.0s"></i><i style="left:52%;top:60%;width:2.6px;height:2.6px;animation-delay:4.2s;animation-duration:5.3s"></i><i style="left:63%;top:30%;width:2.2px;height:2.2px;animation-delay:1.2s;animation-duration:6.6s"></i><i style="left:71%;top:78%;width:3.0px;height:3.0px;animation-delay:3.6s;animation-duration:7.9s"></i><i style="left:80%;top:18%;width:2.4px;height:2.4px;animation-delay:0.4s;animation-duration:4.0s"></i><i style="left:88%;top:52%;width:2.2px;height:2.2px;animation-delay:2.9s;animation-duration:5.3s"></i><i style="left:94%;top:84%;width:2.6px;height:2.6px;animation-delay:5.0s;animation-duration:6.6s"></i><i style="left:38%;top:8%;width:2.0px;height:2.0px;animation-delay:4.6s;animation-duration:7.9s"></i></div>
   <div class="brand"><img src="logo.svg" alt=""><div><h1>CalmAppsLab</h1><p class="tag">Small, quiet apps</p></div></div>
-  <p class="what">Small apps for skiers, travellers, puzzle fans and families.</p>
+  <p class="what">Small apps for skiers, travellers, families, and fans of cards, chess and puzzles.</p>
   <p class="lead">Simple apps that do one thing well and then get out of the way. No ads, no tracking, and what you enter stays on your phone.</p>
 </div></div></div>
 <div class="wrap"><main>
+    <nav class="filter" aria-label="Show apps">
+      <div class="chips-bar" role="group" aria-label="Topic">
+        <button type="button" data-f="all" aria-pressed="true">All <span class="n"></span></button>
+        <button type="button" data-f="games" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 7 9.5c-2 2.6.7 5.8 3.6 4.3L9.5 18h5l-1.1-4.2c2.9 1.5 5.6-1.7 3.6-4.3z"/></svg>Games &amp; puzzles <span class="n"></span></button>
+        <button type="button" data-f="ski" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 10 7l3.5 5.5L16 9l5 10z"/></svg>Ski &amp; travel <span class="n"></span></button>
+        <button type="button" data-f="kids" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>For kids <span class="n"></span></button>
+      </div>
+      <p class="sr" aria-live="polite" id="fcount"></p>
+    </nav>
     <section class="group" aria-label="Available now">
       <p class="kicker">Available now</p>
       <div class="now">
-      <article class="feat">
+      <article class="feat" data-cat="ski">
         <div class="txt">
           <a class="top" href="tw/"><img src="tw/icon.svg" alt=""><div><h3>Ticketwert</h3><p class="for">For skiers and hikers in Tirol</p></div></a>
           <p>See how much your Tirol annual or season pass has paid back: one tap per ski day, pool or museum visit.</p>
@@ -108,7 +141,7 @@
         </div>
         <a href="tw/" tabindex="-1" aria-hidden="true"><img class="shot" src="tw/shots/1.jpg" alt=""></a>
       </article>
-      <article class="feat">
+      <article class="feat" data-cat="games">
         <div class="txt">
           <a class="top" href="sr/"><img src="sr/icon.webp" alt=""><div><h3>Spades Reunion</h3><p class="for">For card players</p></div></a>
           <p>Classic four-player Spades at a 3D table, with a career across eight rooms and a weekly Club Cup.</p>
@@ -118,7 +151,7 @@
         </div>
         <a href="sr/" tabindex="-1" aria-hidden="true"><img class="shot" src="sr/shots/1.jpg" alt=""></a>
       </article>
-      <article class="feat">
+      <article class="feat" data-cat="kids">
         <div class="txt">
           <a class="top" href="dn/"><img src="dn/icon.svg" alt=""><div><h3>Quran Nest</h3><p class="for">For children 4–8 and their parents</p></div></a>
           <p>Short surahs and a calm bedtime routine, recited slowly with each word lighting up, plus a repeat-after-me mode.</p>
@@ -128,7 +161,7 @@
         </div>
         <a href="dn/" tabindex="-1" aria-hidden="true"><img class="shot" src="dn/shots/1.jpg" alt=""></a>
       </article>
-      <article class="feat">
+      <article class="feat" data-cat="games">
         <div class="txt">
           <a class="top" href="pp/"><img src="pp/icon.svg" alt=""><div><h3>Sudoku Pause</h3><p class="for">For a calm daily puzzle break</p></div></a>
           <p>Three calm puzzles a day: Sudoku, a picture to uncover and a warm-up. Big numbers, no time pressure, hints that explain the next step.</p>
@@ -144,12 +177,17 @@
     <section class="group" aria-label="Coming soon">
       <h2>Coming soon</h2><p class="gsub">In testing now, then on the App Store and Google Play</p>
       <div class="rows">
-      <div class="row">
+      <div class="row" data-cat="ski">
         <img src="gb/icon.svg" alt="">
         <div><h3><a href="gb/">Gatebeam</a></h3><p class="one">Your flights and those of family and friends in one calm list.</p></div>
         <div class="side"><a class="trybtn" href="gb/app/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Try online</a></div>
       </div>
-      <div class="row">
+      <div class="row" data-cat="games">
+        <img src="cc/icon.png" alt="">
+        <div><h3><a href="cc/">Chess Career</a></h3><p class="one">A chess player's life in 3D, from a school chess club to the World Championship.</p></div>
+        <div class="side"><a class="lnk" href="cc/">About</a></div>
+      </div>
+      <div class="row" data-cat="kids">
         <img src="dd/icon.svg" alt="">
         <div><h3><a href="dd/">Dua Day</a></h3><p class="one">Everyday duas for children as a little path through the day.</p></div>
         <div class="side"><a class="lnk" href="dd/">About</a></div>
@@ -160,12 +198,12 @@
     <section class="group" aria-label="Ideas we are testing">
       <h2>Ideas we're testing</h2><p class="gsub">Try the free calculator now. If enough people want the app, we build it.</p>
       <div class="rows">
-      <div class="row">
+      <div class="row" data-cat="ski">
         <img src="sw/icon.svg" alt="">
         <div><h3><a href="sw/">Skiworth</a></h3><p class="one">Is your Epic or Ikon pass paying off? For skiers in the US.</p></div>
         <div class="side"><a class="trybtn" href="sw/calculator.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg>Calculator</a><a class="lnk" href="sw/#interest">Want the app?</a></div>
       </div>
-      <div class="row">
+      <div class="row" data-cat="ski">
         <img src="ow/icon.svg" alt="">
         <div><h3><a href="ow/?lang=en">Öffiwert</a></h3><p class="one">What your KlimaTicket is worth. For public transport in Austria.</p></div>
         <div class="side"><a class="trybtn" href="ow/rechner.html?lang=en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5M8.5 18h.01M12 18h.01"/></svg>Calculator</a><a class="lnk" href="ow/?lang=en#interesse">Want the app?</a></div>
@@ -180,6 +218,41 @@
       <p class="more">Questions or ideas: <a href="mailto:support@calmappslab.com">support@calmappslab.com</a></p>
     </section>
 </main></div>
+<script>
+// Topic filter: shows only the apps of one topic, hides sections left empty, keeps the choice in the address (#games).
+(() => {
+  const bar = document.querySelector('.filter'), btns = [...bar.querySelectorAll('button')];
+  const items = [...document.querySelectorAll('[data-cat]')], groups = [...document.querySelectorAll('main .group')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  items.forEach((el, i) => el.style.viewTransitionName = 'app' + i);
+  btns.forEach(b => b.querySelector('.n').textContent = b.dataset.f === 'all' ? items.length : items.filter(el => el.dataset.cat === b.dataset.f).length);
+  function apply(f, animate) {
+    if (!btns.some(b => b.dataset.f === f)) f = 'all';
+    const change = () => {
+      btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+      items.forEach(el => {
+        const show = f === 'all' || el.dataset.cat === f;
+        if (show && el.hidden && animate && !document.startViewTransition && !still.matches) { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
+        el.hidden = !show;
+      });
+      groups.forEach(g => g.hidden = !g.querySelector('[data-cat]:not([hidden])'));
+      const n = items.filter(el => !el.hidden).length;
+      document.getElementById('fcount').textContent = n + (n === 1 ? ' app' : ' apps');
+    };
+    if (animate && document.startViewTransition && !still.matches) document.startViewTransition(change); else change();
+    history.replaceState(null, '', f === 'all' ? location.pathname + location.search : '#' + f);
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    apply(b.dataset.f, true);
+    b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+    // after picking a topic from far down the page, come back to the first card
+    const top = bar.getBoundingClientRect().top + scrollY;
+    if (scrollY > top) scrollTo({ top, behavior: still.matches ? 'auto' : 'smooth' });
+  }));
+  new IntersectionObserver(([e]) => bar.classList.toggle('stuck', e.intersectionRatio < 1), { threshold: 1, rootMargin: '-1px 0px 0px 0px' }).observe(bar);
+  apply(location.hash.slice(1), false);
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "baad79b9cf014d9e952788e0d853ae97"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
