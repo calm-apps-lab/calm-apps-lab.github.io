@@ -110,6 +110,12 @@
   @keyframes fin { from { opacity: 0; transform: translateY(8px) scale(.985); } }
   ::view-transition-group(*) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
   @media (prefers-reduced-motion: reduce) { .in { animation: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } .feat, .row, .chips-bar button { transition: none; } }
+  .ramadan { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 18px; background: radial-gradient(120% 160% at 85% 0%, #2c3170 0%, #161a3a 70%); color: #efeadc; text-decoration: none; }
+  .ramadan svg { width: 30px; height: 30px; color: #f2c27a; flex: none; }
+  .ramadan span { display: grid; min-width: 0; } .ramadan b { font-size: 17px; } .ramadan small { font-size: 14px; color: #cfc9e6; }
+  .ramadan .go { margin-left: auto; color: #f2c27a; font-size: 22px; }
+  .ramadan:hover b { text-decoration: underline; text-decoration-color: #f2c27a; text-underline-offset: 3px; }
+  .ramadan:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -128,6 +134,7 @@
       </div>
       <p class="sr" aria-live="polite" id="fcount"></p>
     </nav>
+    <a class="ramadan" href="dd/duas/ramadan-duas-for-kids.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span><b>Ramadan 2027 with kids</b><small>Iftar and suhoor duas, Laylat al-Qadr and a 30-day plan</small></span><span class="go" aria-hidden="true">→</span></a>
     <section class="group" aria-label="Available now">
       <p class="kicker">Available now</p>
       <div class="now">
@@ -161,6 +168,16 @@
         </div>
         <a href="dn/" tabindex="-1" aria-hidden="true"><img class="shot" src="dn/shots/1.jpg" alt=""></a>
       </article>
+      <article class="feat" data-cat="kids">
+        <div class="txt">
+          <a class="top" href="dd/"><img src="dd/icon.svg" alt=""><div><h3>Dua Day</h3><p class="for">For children and their parents</p></div></a>
+          <p>Everyday duas for children as a little path through the day: waking up, food, going out, bedtime. Read slowly with a calm voice, with stars and stickers.</p>
+          <div class="chips"><span class="off">No ads</span><span class="off">Free</span></div>
+          <div class="acts"><a class="badge" href="https://play.google.com/store/apps/details?id=com.calmappslab.duaday"><small>Get it on</small><b>Google Play</b></a><a class="trybtn" href="dd/duas/ramadan-duas-for-kids.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>Ramadan duas</a></div>
+          <p class="more"><a href="dd/">About the app</a> · <a href="dd/privacy.html">Privacy</a></p>
+        </div>
+        <a href="dd/" tabindex="-1" aria-hidden="true"><img class="shot" src="dd/shots/1.jpg" alt=""></a>
+      </article>
       <article class="feat" data-cat="games">
         <div class="txt">
           <a class="top" href="pp/"><img src="pp/icon.svg" alt=""><div><h3>Sudoku Pause</h3><p class="for">For a calm daily puzzle break</p></div></a>
@@ -186,11 +203,6 @@
         <img src="cc/icon.png" alt="">
         <div><h3><a href="cc/">Chess Career</a></h3><p class="one">A chess player's life in 3D, from a school chess club to the World Championship.</p></div>
         <div class="side"><a class="lnk" href="cc/">About</a></div>
-      </div>
-      <div class="row" data-cat="kids">
-        <img src="dd/icon.svg" alt="">
-        <div><h3><a href="dd/">Dua Day</a></h3><p class="one">Everyday duas for children as a little path through the day.</p></div>
-        <div class="side"><a class="lnk" href="dd/">About</a></div>
       </div>
       </div>
     </section>
