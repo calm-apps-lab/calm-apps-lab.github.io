@@ -146,7 +146,7 @@
       </div>
       <p class="sr" aria-live="polite" id="fcount"></p>
     </nav>
-    <a class="ramadan" href="dd/duas/ramadan-duas-for-kids.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span><b>Ramadan 2027 with kids</b><small>Iftar and suhoor duas, Laylat al-Qadr and a 30-day plan</small></span><span class="go" aria-hidden="true">→</span></a>
+    <a class="ramadan" hidden href="dd/duas/ramadan-duas-for-kids.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span><b>Ramadan 2027 with kids</b><small>Iftar and suhoor duas, Laylat al-Qadr and a 30-day plan</small></span><span class="go" aria-hidden="true">→</span></a>
     <section class="group" aria-label="Available now">
       <p class="kicker">Available now</p>
       <div class="now">
@@ -247,6 +247,8 @@
 (() => {
   const bar = document.querySelector('.filter'), btns = [...bar.querySelectorAll('button')];
   const items = [...document.querySelectorAll('[data-cat]')], groups = [...document.querySelectorAll('main .group')];
+  // the Ramadan strip is for parents only: it shows under "For kids", not for people who came for skiing or games
+  const ramadan = document.querySelector('.ramadan');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   items.forEach((el, i) => el.style.viewTransitionName = 'app' + i);
   btns.forEach(b => b.querySelector('.n').textContent = b.dataset.f === 'all' ? items.length : items.filter(el => el.dataset.cat === b.dataset.f).length);
@@ -259,6 +261,7 @@
         if (show && el.hidden && animate && !document.startViewTransition && !still.matches) { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
         el.hidden = !show;
       });
+      ramadan.hidden = f !== 'kids';
       groups.forEach(g => g.hidden = !g.querySelector('[data-cat]:not([hidden])'));
       const n = items.filter(el => !el.hidden).length;
       document.getElementById('fcount').textContent = n + (n === 1 ? ' app' : ' apps');
