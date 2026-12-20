@@ -46,6 +46,10 @@
   p { margin: 0; }
   a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .lead { max-width: 62ch; }
+  /* links to the guide articles, same pills as on the articles */
+  .rtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+  .rtabs a { font-size: 14px; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
+  .rtabs a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 14px; }
   .lbl { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -104,7 +108,7 @@
   td.r, th.r { text-align: right; }
   .tw { overflow-x: auto; }
   .note { color: var(--muted); font-size: 14px; }
-  footer { color: var(--muted); font-size: 14px; display: grid; gap: 6px; }
+  main > footer { color: var(--muted); font-size: 14px; display: grid; gap: 6px; }
   @media (min-width: 620px) { .row2 { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 430px) { .bar .in { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bar a { display: none; } .bar .v { font-size: 19px; } }
 </style>
@@ -113,6 +117,7 @@
 <nav class="cal-bar" aria-label="CalmAppsLab" style="max-width:680px;margin:0 auto;padding:14px 20px 0;box-sizing:border-box"><a href="/#ski" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;opacity:.72"><img src="/logo.svg" alt="" width="22" height="22" style="border-radius:6px">CalmAppsLab</a></nav>
 <main>
   <div class="bar0"><a href="./" data-i="back">‹ Ticketwert</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button></div></div>
+  <nav class="rtabs" aria-label="Ratgeber"><a href="rechner.html" aria-current="page">Rechner</a><a href="preise-2026-27.html">Preise</a><a href="lohnt-sich.html">Lohnt sich?</a><a href="wie-oft-genutzt.html">Wie oft genutzt?</a><a href="snow-card-oder-freizeitticket.html">Snow Card oder Freizeitticket</a><a href="enthalten.html">Alle Partner</a><a href="snow-card-lohnt-sich.html">Lohnt sich die Snow Card?</a></nav>
   <header>
     <img src="icon.svg" alt="">
     <div><h1 data-i="h1">Lohnt sich das Freizeitticket?</h1><p class="sub" data-i="sub">Rechner für Freizeitticket Tirol und Snow Card Tirol · 2026/27</p></div>
