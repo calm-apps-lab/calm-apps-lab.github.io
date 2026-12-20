@@ -49,7 +49,9 @@
   /* links to the guide articles, same pills as on the articles */
   .rtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
   .rtabs a { font-size: 14px; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); }
-  .rtabs .rlbl { align-self: center; font-size: 14px; color: var(--muted); }
+  /* guide articles are German: pills on top in German, a plain line at the bottom in English */
+  html[lang="en"] .rtabs { display: none; }
+  html:not([lang="en"]) .note.more { display: none; }
   .rtabs a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 14px; }
   .lbl { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -118,7 +120,7 @@
 <nav class="cal-bar" aria-label="CalmAppsLab" style="max-width:720px;margin:0 auto;padding:14px 16px 0;box-sizing:border-box"><a href="/#ski" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font:600 15px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;opacity:.72"><img src="/logo.svg" alt="" width="22" height="22" style="border-radius:6px">CalmAppsLab</a></nav>
 <main>
   <div class="bar0"><a href="./" data-i="back">‹ Ticketwert</a><div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button></div></div>
-  <nav class="rtabs" aria-label="Ratgeber"><span class="rlbl" data-i="guides">Ratgeber:</span><a href="rechner.html" aria-current="page">Rechner</a><a href="preise-2026-27.html">Preise</a><a href="lohnt-sich.html">Lohnt sich?</a><a href="wie-oft-genutzt.html">Wie oft genutzt?</a><a href="snow-card-oder-freizeitticket.html">Snow Card oder Freizeitticket</a><a href="enthalten.html">Alle Partner</a><a href="snow-card-lohnt-sich.html">Lohnt sich die Snow Card?</a></nav>
+  <nav class="rtabs" aria-label="Ratgeber"><a href="rechner.html" aria-current="page">Rechner</a><a href="preise-2026-27.html">Preise</a><a href="lohnt-sich.html">Lohnt sich?</a><a href="wie-oft-genutzt.html">Wie oft genutzt?</a><a href="snow-card-oder-freizeitticket.html">Snow Card oder Freizeitticket</a><a href="enthalten.html">Alle Partner</a><a href="snow-card-lohnt-sich.html">Lohnt sich die Snow Card?</a></nav>
   <header>
     <img src="icon.svg" alt="">
     <div><h1 data-i="h1">Lohnt sich das Freizeitticket?</h1><p class="sub" data-i="sub">Rechner für Freizeitticket Tirol und Snow Card Tirol · 2026/27</p></div>
@@ -176,6 +178,7 @@
       <p data-i="a4">Die meisten Preise stammen aus den offiziellen Preislisten 2026/27 oder aus Übersichten mit den Preisen der Saison. Wo es noch keine neuen Preise gibt, nimmt der Rechner die Vorsaison (°) oder eine Schätzung (≈). Verglichen wird immer mit der Tageskarte oder dem normalen Eintritt. Halbtageskarten, Familienrabatte und Aktionen sind nicht eingerechnet.</p></details>
     <details><summary data-i="q5">Gibt es Grenzen bei den Besuchen?</summary>
       <p data-i="a5">Bei einigen Partnern gilt das Freizeitticket nur 3× im Jahr, zum Beispiel in Ischgl, Ski Arlberg, bei Swarovski Kristallwelten und in den Tiroler Landesmuseen. Ab dem 4. Besuch rechnet der Rechner den vollen Preis. Am Pitztaler und Kaunertaler Gletscher zahlst du mit dem Freizeitticket den Bonuspreis.</p></details>
+    <p class="note more" data-i="more">Mehr dazu: <a href="preise-2026-27.html">Preise 2026/27</a> · <a href="lohnt-sich.html">Ab wie vielen Skitagen?</a> · <a href="snow-card-oder-freizeitticket.html">Snow Card oder Freizeitticket</a> · <a href="enthalten.html">Alle Partner</a></p>
   </section>
 
   <footer>
@@ -206,9 +209,9 @@ const EN_STATIC = {
   q4: 'How accurate is the calculator?',
   a4: 'Most prices come from the official 2026/27 price lists or from overviews with this season\'s prices. Where new prices are not out yet, it uses last season (°) or an estimate (≈). It always compares with the day pass or the normal entry. Half-day passes, family discounts and special offers are not included.',
   q5: 'Are there limits on visits?',
+  more: 'More (in German): <a href="preise-2026-27.html">Preise 2026/27</a> · <a href="lohnt-sich.html">Ab wie vielen Skitagen?</a> · <a href="snow-card-oder-freizeitticket.html">Snow Card oder Freizeitticket</a> · <a href="enthalten.html">Alle Partner</a>',
   a5: 'Some partners accept the Freizeitticket only 3 times a year, for example Ischgl, Ski Arlberg, Swarovski Crystal Worlds and the Tirol state museums. From the 4th visit the calculator counts the full price. At the Pitztal and Kaunertal glaciers you pay the Freizeitticket bonus price.',
   f1: 'Ticketwert is an independent project and not affiliated with the Freizeitticket Tirol, the Snow Card Tirol or any lift company. No guarantee, prices as of November 2026.',
-  guides: 'Guides (in German):',
   f2: 'Ticketwert support', f3: 'Privacy',
 };
 const T = {
