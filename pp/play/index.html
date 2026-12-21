@@ -275,6 +275,8 @@ h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
 .key { min-height: 64px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); font-size: 1.9rem; font-weight: 700; color: var(--entered); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
 .key small { font-size: .7rem; color: var(--ink-3); margin-top: 4px; font-weight: 700; }
 .key.used { opacity: .3; }
+.key.armed { background: var(--accent); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.key.armed small { color: #fff; }
 .key.notes-mode { color: var(--ink-2); }
 
 /* picture board */
@@ -2646,6 +2648,19 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
   };
   for (const k in x) Object.assign(root.PP.texts[k], x[k]);
 })(typeof window !== 'undefined' ? window : globalThis);
+(function (root) {
+  const x = {
+    en: { sudMetaEasy: 'Easy · about 6 min', sudMetaHard: 'Hard · about 15 min', dailyLevel: 'Daily Sudoku level', numFirst: 'Number first', numFirstM: 'Tap a number once, then tap the cells to fill them', notesOn: 'Notes are on', notesFill: 'Fill all' },
+    de: { sudMetaEasy: 'Leicht · etwa 6 Min.', sudMetaHard: 'Schwer · etwa 15 Min.', dailyLevel: 'Stufe des Tages-Sudokus', numFirst: 'Erst die Zahl', numFirstM: 'Zahl einmal antippen, dann die Felder antippen', notesOn: 'Notizen sind an', notesFill: 'Alle füllen' },
+    ru: { sudMetaEasy: 'Лёгкий · около 6 мин', sudMetaHard: 'Сложный · около 15 мин', dailyLevel: 'Уровень судоку дня', numFirst: 'Сначала цифра', numFirstM: 'Нажмите цифру один раз, затем нажимайте клетки', notesOn: 'Заметки включены', notesFill: 'Заполнить все' },
+    fr: { sudMetaEasy: 'Facile · env. 6 min', sudMetaHard: 'Difficile · env. 15 min', dailyLevel: 'Niveau du sudoku du jour', numFirst: "D'abord le chiffre", numFirstM: 'Touchez un chiffre une fois, puis touchez les cases', notesOn: 'Notes activées', notesFill: 'Tout remplir' },
+    es: { sudMetaEasy: 'Fácil · unos 6 min', sudMetaHard: 'Difícil · unos 15 min', dailyLevel: 'Nivel del sudoku del día', numFirst: 'Primero el número', numFirstM: 'Toca un número una vez y luego toca las casillas', notesOn: 'Notas activadas', notesFill: 'Rellenar todo' },
+    pt: { sudMetaEasy: 'Fácil · cerca de 6 min', sudMetaHard: 'Difícil · cerca de 15 min', dailyLevel: 'Nível do sudoku do dia', numFirst: 'Primeiro o número', numFirstM: 'Toque num número uma vez e depois toque nas casas', notesOn: 'Notas ativadas', notesFill: 'Preencher tudo' },
+    it: { sudMetaEasy: 'Facile · circa 6 min', sudMetaHard: 'Difficile · circa 15 min', dailyLevel: 'Livello del sudoku del giorno', numFirst: 'Prima il numero', numFirstM: 'Tocca un numero una volta, poi tocca le caselle', notesOn: 'Note attive', notesFill: 'Riempi tutto' },
+    ja: { sudMetaEasy: 'かんたん · 約6分', sudMetaHard: 'むずかしい · 約15分', dailyLevel: '今日のナンプレのレベル', numFirst: '数字を先に選ぶ', numFirstM: '数字を一度タップしてから、マスをタップして入力します', notesOn: 'メモがオンです', notesFill: 'すべて入れる' },
+  };
+  for (const k in x) Object.assign(root.PP.texts[k], x[k]);
+})(typeof window !== 'undefined' ? window : globalThis);
 
 (function (root) {
   const off = () => false, later = () => Promise.resolve(false), none = () => {};
@@ -2669,7 +2684,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
   const defaults = () => ({
     v: 1, lang: null, scale: 1, theme: 'auto', timer: true, check: true, autoNotes: true, sound: true, vibrate: true,
     onboarded: false, coach: {}, remind: null, remindAsked: false, lastFree: null, plus: false, noAds: false, showAds: true,
-    games: {}, daily: {}, pics: {}, stats: {}, log: [], hints: { day: '', used: 0 }, counters: {}, ads: { last: 0, since: 0 }, bestStreak: 0, awards: {}, weekStart: 'auto',
+    games: {}, daily: {}, pics: {}, stats: {}, log: [], hints: { day: '', used: 0 }, counters: {}, ads: { last: 0, since: 0 }, bestStreak: 0, awards: {}, weekStart: 'auto', numFirst: false, dailyDiff: null, firstDay: null,
   });
   let S = load();
   function load() {
@@ -2821,11 +2836,11 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
       { slot: 'mini', kind: 'bridges', n: 7, seed: 'daily-' + date, name: t('bridgesName'), meta: t('bridgesMeta'), icon: ic.bridges },
       { slot: 'mini', kind: 'stars', n: 6, seed: 'daily-' + date, name: t('starsName'), meta: t('starsMeta'), icon: ic.stars },
     ][((idx % 4) + 4) % 4];
-    return [
-      warm,
-      { slot: 'pic', kind: 'pic', ...pic, name: t('picName'), meta: t('picMeta', { s: 10 }), icon: ic.picture },
-      { slot: 'sudoku', kind: 'sudoku', diff: 'medium', seed: 'daily-' + date, name: t('sudName'), meta: t('sudMeta'), icon: ic.sudoku },
-    ];
+    const ex = S.games[dailyKey(date, 'sudoku')], level = (ex && ex.diff) || S.dailyDiff || 'medium';
+    const picItem = { slot: 'pic', kind: 'pic', ...pic, name: t('picName'), meta: t('picMeta', { s: 10 }), icon: ic.picture };
+    const sud = { slot: 'sudoku', kind: 'sudoku', diff: level, seed: 'daily-' + date, name: t('sudName'), meta: { easy: t('sudMetaEasy'), medium: t('sudMeta'), hard: t('sudMetaHard') }[level], icon: ic.sudoku };
+    if (date === S.firstDay) return [sud, { slot: 'mini', kind: 'sudoku', diff: 'mini', seed: 'daily-' + date, name: t('miniName'), meta: t('miniMeta'), icon: ic.mini }, picItem];
+    return [warm, picItem, sud];
   }
   const dailyKey = (date, slot) => 'd:' + date + ':' + slot;
   const dayDone = date => { const d = S.daily[date] || {}; return ['mini', 'pic', 'sudoku'].filter(s => d[s]).length; };
@@ -3041,6 +3056,9 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
         ${!fin && p > 0 ? `<span class="progress"><i style="width:${Math.round(p * 100)}%"></i></span>` : ''}</span>
         <span class="st">${status}</span></button>`;
     }).join('');
+    const sg = S.games[dailyKey(date, 'sudoku')], sdone = S.daily[date] && S.daily[date].sudoku, lvl = (sg && sg.diff) || S.dailyDiff || 'medium';
+    const picker = !sdone && (!sg || progressOf(sg) === 0)
+      ? `<div class="set" style="margin-top:12px;padding:0;flex-wrap:wrap;gap:8px"><div class="t">${t('dailyLevel')}</div><div class="seg wrap">${['easy', 'medium', 'hard'].map(v => `<button class="${lvl === v ? 'on' : ''}" data-act="dailyDiff" data-v="${v}">${t(v)}</button>`).join('')}</div></div>` : '';
     const week = [], restSet = streakInfo().rest;
     const ws = weekOf(date);
     for (let i = 0; i < 7; i++) {
@@ -3052,7 +3070,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
         <span class="chip">${ic.flame}${st ? t('streak', { n: st }) : t('streakNone')}</span></div>
       <div><div class="date">${esc(fmtDate(date))}</div><div class="sub">${done === 3 ? t('setDone') : t('dailyLeft', { n: done })}</div>
         ${!done && streakInfo().rest.has(addDays(date, -1)) ? `<div class="restnote"><span class="restkey"></span>${t('restUsed')}</div>` : ''}</div>
-      <div class="card"><div class="daily">${tiles}</div>
+      <div class="card"><div class="daily">${tiles}</div>${picker}
         ${done === 3 ? `<div style="margin-top:12px"><button class="btn wide" data-act="shareDay">${ic.share}${t('shareSet')}</button></div>` : ''}</div>
       <div class="section-title">${t('thisWeek')}</div>
       <div class="card"><div class="week">${week.join('')}</div></div>
@@ -3075,6 +3093,12 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
       <span class="progress"><i style="width:${Math.round(progressOf(g) * 100)}%"></i></span></span><span class="r">${ic.chevron}</span></button></div>`;
   }
   actions.resume = () => openGame(S.lastFree);
+  actions.dailyDiff = d => {
+    S.dailyDiff = d.v;
+    const k = dailyKey(todayKey(), 'sudoku');
+    if (S.games[k] && !(S.daily[todayKey()] || {}).sudoku && progressOf(S.games[k]) === 0) delete S.games[k];
+    save(); render();
+  };
   function promo() { return ''; }
   actions.daily = d => openDaily(todayKey(), d.slot);
   actions.tab = d => go({ tab: d.to, sec: d.sec });
@@ -3277,7 +3301,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
       </div></div>
       <div class="card"><div class="rows">
         ${WEB ? '' : `<div class="set"><div><div class="t">${t('remind')}</div><div class="m">${t('remindM')}</div></div><div class="seg wrap">${[['', t('off')], ...REMIND_TIMES.map(x => [x, timeLabel(x)])].map(([v, l]) => `<button class="${(S.remind || '') === v ? 'on' : ''}" data-act="remind" data-v="${v}">${l}</button>`).join('')}</div></div>`}
-        ${sw('timer', t('showTimer'))}${sw('check', t('checkMistakes'), t('checkMistakesM'))}${sw('autoNotes', t('autoNotes'))}${sw('sound', t('sound'))}${sw('vibrate', t('vibrate'))}
+        ${sw('timer', t('showTimer'))}${sw('check', t('checkMistakes'), t('checkMistakesM'))}${sw('numFirst', t('numFirst'), t('numFirstM'))}${sw('autoNotes', t('autoNotes'))}${sw('sound', t('sound'))}${sw('vibrate', t('vibrate'))}
       </div></div>
       ${payLive() || !STORE || M.ads.needsPrivacyChoices() ? `<div class="card"><div class="rows">
         ${payLive() || !STORE ? `<div class="set"><div class="t">${t('restore')}</div><button class="btn ghost" data-act="restore">${t('restore')}</button></div>` : ''}
@@ -3344,7 +3368,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
       <div class="size-preview">${t('sizePreview')} 1 2 3 4 5 6 7 8 9</div>
       <button class="btn wide" data-sact="start">${t('start')}</button>`, {
       size: d => { S.scale = +d.v; applyLook(); draw(); },
-      start: () => { S.onboarded = true; save(); closeSheet(); render(); startMoney(); },
+      start: () => { S.onboarded = true; S.firstDay = todayKey(); if (!S.dailyDiff) S.dailyDiff = 'easy'; save(); closeSheet(); render(); startMoney(); },
     }, { sticky: true });
     draw();
   }
@@ -3556,7 +3580,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
   }
 
   /* ---------- Sudoku play ---------- */
-  let sel = -1, notesMode = false, hintMark = null;
+  let sel = -1, notesMode = false, hintMark = null, armed = 0;
   const peersOf = i => (G.kind === 'signs' ? PP.signs.peers(G.n)[i] : PP.sudoku.geo[G.n].peers[i]);
   function signsBoard() {
     const n = G.n, sg = (a, b) => G.signs.find(x => x.a === a && x.b === b);
@@ -3588,9 +3612,9 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
   }
   function mountSudoku() {
     const n = G.n;
-    sel = G.puzzle.findIndex(v => !v); notesMode = false; hintMark = null;
+    sel = G.puzzle.findIndex(v => !v); notesMode = false; hintMark = null; armed = 0;
     const two = n === 9 && (S.scale > 1.1 || (Math.min(window.innerWidth, 560) - 32) / 9 < 44);
-    const keys = [...Array(n)].map((_, i) => `<button class="key" data-gact="num" data-v="${i + 1}">${i + 1}<small id="k${i + 1}"></small></button>`).join('');
+    const keys = [...Array(n)].map((_, i) => `<button class="key" data-gact="num" data-pad="1" data-v="${i + 1}">${i + 1}<small id="k${i + 1}"></small></button>`).join('');
     $('gbody').innerHTML = `
       <div class="bwrap"><div class="sboard n${n}" id="board" style="grid-template-columns:repeat(${n},1fr);grid-template-rows:repeat(${n},1fr)"></div></div>
       <div class="msg empty" id="msg"></div>
@@ -3616,7 +3640,8 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
     board.onpointerdown = e => {
       const c = e.target.closest('.scell');
       if (!c || G.done) return;
-      sel = +c.dataset.i; hintMark = null; setMsg(''); drawSudoku();
+      sel = +c.dataset.i; hintMark = null; clearMsg(); drawSudoku();
+      if (S.numFirst && armed && !G.puzzle[sel]) sudokuAct('num', { v: armed });
     };
     document.onkeydown = e => {
       if (!view.game || ['pic', 'bridges', 'stars'].includes(G.kind) || $('veil')) return;
@@ -3629,10 +3654,23 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
     };
     drawSudoku();
   }
+  function notesBar() { setMsg(t('notesOn'), t('notesFill'), fillNotes); }
+  function clearMsg() { if (notesMode) notesBar(); else setMsg(''); }
+  function fillNotes() {
+    const n = G.n, batch = [];
+    for (let i = 0; i < n * n; i++) {
+      if (G.puzzle[i] || G.values[i]) continue;
+      let m = (1 << (n + 1)) - 2;
+      for (const p of peersOf(i)) { const v = G.puzzle[p] || G.values[p]; if (v) m &= ~(1 << v); }
+      if (m !== G.notes[i]) { batch.push({ i, v: 0, notes: G.notes[i] }); G.notes[i] = m; }
+    }
+    if (batch.length) undoStack.push(batch);
+    save(); drawSudoku();
+  }
   function drawSudoku() {
     const n = G.n;
     const val = i => G.puzzle[i] || G.values[i];
-    const selVal = sel >= 0 ? val(sel) : 0;
+    const selVal = S.numFirst && armed ? armed : sel >= 0 ? val(sel) : 0;
     const peers = sel >= 0 ? new Set(peersOf(sel)) : new Set();
     if (G.kind === 'signs')
       G.signs.forEach(x => {
@@ -3656,7 +3694,8 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
     for (let d = 1; d <= n; d++) {
       const left = n - G.solution.filter((s, i) => s === d && val(i) === d).length;
       const k = $('k' + d);
-      if (k) { k.textContent = left || ''; k.parentElement.classList.toggle('used', !left); k.parentElement.classList.toggle('notes-mode', notesMode); }
+      if (!left && armed === d) armed = 0;
+      if (k) { k.textContent = left || ''; k.parentElement.classList.toggle('used', !left); k.parentElement.classList.toggle('notes-mode', notesMode); k.parentElement.classList.toggle('armed', S.numFirst && armed === d); }
     }
     $('notesBtn').classList.toggle('on', notesMode);
     const hc = $('hintCnt'), left = hintsLeft();
@@ -3666,7 +3705,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
   }
   function sudokuAct(act, d) {
     const n = G.n;
-    if (act === 'notes') { notesMode = !notesMode; return drawSudoku(); }
+    if (act === 'notes') { notesMode = !notesMode; if (notesMode) notesBar(); else setMsg(''); return drawSudoku(); }
     if (act === 'undo') {
       const u = undoStack.pop();
       if (!u) return;
@@ -3675,6 +3714,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
       save(); return drawSudoku();
     }
     if (act === 'hint') return askHint(sudokuHint);
+    if (act === 'num' && S.numFirst && d.pad && !G.done) { const v = +d.v; armed = armed === v ? 0 : v; return drawSudoku(); }
     if (sel < 0 || G.puzzle[sel] || G.done) return;
     if (act === 'erase') {
       if (!G.values[sel] && !G.notes[sel]) return;
@@ -3698,7 +3738,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
     undoStack.push(batch);
     if (v && v !== G.solution[i]) { if (S.check) mistake(); }
     else if (v) { beep(560, 0.04); buzz(8); }
-    hintMark = null; setMsg('');
+    hintMark = null; clearMsg();
     save(); drawSudoku();
     const full = G.puzzle.every((p, k) => p || G.values[k]);
     if (full) {
