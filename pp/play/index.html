@@ -468,6 +468,18 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
 .mode .sw.dotm::after { content: ''; position: absolute; inset: 35%; border-radius: 50%; background: var(--ink-3); }
 .stc.wave { animation: wave .5s ease both; }
 
+/* how to play, the goal line and the progress bar of a puzzle */
+.help { font-weight: 800; font-size: 1.25rem; color: var(--ink-2); }
+.goal { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 0 4px; font-size: .86rem; line-height: 1.3; color: var(--ink-3); }
+.goal .pct { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pbar { display: block; height: 6px; border-radius: 3px; background: var(--line); margin: 6px 0 4px; overflow: hidden; }
+.pbar b { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.dtile .rule { display: block; margin-top: 2px; font-size: .8rem; opacity: .9; }
+.rate { margin-bottom: 4px; }
+.rstars { font-size: 2rem; letter-spacing: 4px; color: #e0a526; line-height: 1.2; }
+.rstars span { color: var(--line); }
+.rate .m { font-size: .8rem; color: var(--ink-3); }
+
 </style>
 </head>
 <body>
@@ -2661,6 +2673,19 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
   };
   for (const k in x) Object.assign(root.PP.texts[k], x[k]);
 })(typeof window !== 'undefined' ? window : globalThis);
+(function (root) {
+  const x = {
+    en: { goalMini: 'Fill every row, column and box with 1 to 6', donePct: '{n}% done', rateNote: '3 stars: no mistakes, no hints. 2 stars: up to 3 of both together.' },
+    de: { goalMini: 'Jede Zeile, Spalte und jedes Kästchen mit 1 bis 6 füllen', donePct: '{n} % geschafft', rateNote: '3 Sterne: ohne Fehler und Tipps. 2 Sterne: zusammen bis zu 3.' },
+    ru: { goalMini: 'Заполните строки, столбцы и блоки цифрами 1–6', donePct: 'Готово {n}%', rateNote: '3 звезды: без ошибок и подсказок. 2 звезды: вместе не больше 3.' },
+    fr: { goalMini: 'Remplissez chaque ligne, colonne et bloc avec les chiffres de 1 à 6', donePct: '{n} % terminé', rateNote: '3 étoiles : sans erreur ni indice. 2 étoiles : 3 au plus en tout.' },
+    es: { goalMini: 'Rellena cada fila, columna y bloque con los números del 1 al 6', donePct: '{n} % completado', rateNote: '3 estrellas: sin errores ni pistas. 2 estrellas: hasta 3 entre ambos.' },
+    pt: { goalMini: 'Preencha cada linha, coluna e bloco com os números de 1 a 6', donePct: '{n}% concluído', rateNote: '3 estrelas: sem erros nem dicas. 2 estrelas: até 3 no total.' },
+    it: { goalMini: 'Riempi ogni riga, colonna e riquadro con i numeri da 1 a 6', donePct: '{n}% completato', rateNote: '3 stelle: senza errori né suggerimenti. 2 stelle: fino a 3 in tutto.' },
+    ja: { goalMini: '各行・各列・各ブロックに1から6の数字を入れます', donePct: '{n}% 完了', rateNote: '★3つ：ミスもヒントもなし。★2つ：合計3回まで。' },
+  };
+  for (const k in x) Object.assign(root.PP.texts[k], x[k]);
+})(typeof window !== 'undefined' ? window : globalThis);
 
 (function (root) {
   const off = () => false, later = () => Promise.resolve(false), none = () => {};
@@ -2691,7 +2716,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
     try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return Object.assign(defaults(), s); } catch (e) { /* fresh start */ }
     return defaults();
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } if (typeof updProgress === 'function') updProgress(); }
 
   const $ = id => document.getElementById(id);
   const app = $('app');
@@ -2832,12 +2857,12 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
     const pic = { pic: pool[((idx % pool.length) + pool.length) % pool.length].id };
     const warm = [
       { slot: 'mini', kind: 'sudoku', diff: 'mini', seed: 'daily-' + date, name: t('miniName'), meta: t('miniMeta'), icon: ic.mini },
-      { slot: 'mini', kind: 'signs', n: 5, seed: 'daily-' + date, name: t('signsName'), meta: t('signsMeta'), icon: ic.signs },
-      { slot: 'mini', kind: 'bridges', n: 7, seed: 'daily-' + date, name: t('bridgesName'), meta: t('bridgesMeta'), icon: ic.bridges },
-      { slot: 'mini', kind: 'stars', n: 6, seed: 'daily-' + date, name: t('starsName'), meta: t('starsMeta'), icon: ic.stars },
+      { slot: 'mini', kind: 'signs', n: 5, seed: 'daily-' + date, name: t('signsName'), meta: t('signsMeta'), rule: t('signsSub'), icon: ic.signs },
+      { slot: 'mini', kind: 'bridges', n: 7, seed: 'daily-' + date, name: t('bridgesName'), meta: t('bridgesMeta'), rule: t('bridgesSub'), icon: ic.bridges },
+      { slot: 'mini', kind: 'stars', n: 6, seed: 'daily-' + date, name: t('starsName'), meta: t('starsMeta'), rule: t('starsSub'), icon: ic.stars },
     ][((idx % 4) + 4) % 4];
     const ex = S.games[dailyKey(date, 'sudoku')], level = (ex && ex.diff) || S.dailyDiff || 'medium';
-    const picItem = { slot: 'pic', kind: 'pic', ...pic, name: t('picName'), meta: t('picMeta', { s: 10 }), icon: ic.picture };
+    const picItem = { slot: 'pic', kind: 'pic', ...pic, name: t('picName'), meta: t('picMeta', { s: 10 }), rule: t('pictureSub'), icon: ic.picture };
     const sud = { slot: 'sudoku', kind: 'sudoku', diff: level, seed: 'daily-' + date, name: t('sudName'), meta: { easy: t('sudMetaEasy'), medium: t('sudMeta'), hard: t('sudMetaHard') }[level], icon: ic.sudoku };
     if (date === S.firstDay) return [sud, { slot: 'mini', kind: 'sudoku', diff: 'mini', seed: 'daily-' + date, name: t('miniName'), meta: t('miniMeta'), icon: ic.mini }, picItem];
     return [warm, picItem, sud];
@@ -3052,7 +3077,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
       const status = fin ? `${g ? fmtTime(g.time) : ''}` : `<span class="go" aria-label="${g && p > 0 ? t('inProgress') : t('notStarted')}">${ic.chevron}</span>`;
       return `<button class="dtile ${fin ? 'done' : ''}" data-act="daily" data-slot="${it.slot}">
         <span class="ico">${fin ? ic.ok : it.icon}</span>
-        <span><span class="t">${esc(it.name)}</span><br><span class="m">${esc(it.meta)}</span>
+        <span><span class="t">${esc(it.name)}</span><br><span class="m">${esc(it.meta)}</span>${it.rule ? `<br><span class="m rule">${esc(it.rule)}</span>` : ''}
         ${!fin && p > 0 ? `<span class="progress"><i style="width:${Math.round(p * 100)}%"></i></span>` : ''}</span>
         <span class="st">${status}</span></button>`;
     }).join('');
@@ -3401,7 +3426,8 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
     app.innerHTML = `<div class="screen game">
       <div class="gtop"><button class="icon-btn" data-gact="back" aria-label="Back">${ic.back}</button>
         <div class="gtitle">${esc(G.title)}<small>${esc(G.sub || '')}</small></div>
-        <div class="gright"><span class="mk ${S.check && G.mistakes ? '' : 'hidden'}" id="mk" aria-label="${t('mistakes')}">✕ ${G.mistakes}</span><button class="timer ${S.timer ? '' : 'hidden'}" data-gact="pause" aria-label="${t('paused')}">${ic.clock}<span id="tm">${fmtTime(G.time)}</span></button></div></div>
+        <div class="gright"><button class="icon-btn help" data-gact="help" aria-label="${t('howTo')}">?</button><span class="mk ${S.check && G.mistakes ? '' : 'hidden'}" id="mk" aria-label="${t('mistakes')}">✕ ${G.mistakes}</span><button class="timer ${S.timer ? '' : 'hidden'}" data-gact="pause" aria-label="${t('paused')}">${ic.clock}<span id="tm">${fmtTime(G.time)}</span></button></div></div>
+      <div class="goal"><span>${esc(goalText(G))}</span><span class="pct" id="pct"></span></div><i class="pbar"><b id="pb"></b></i>
       <div class="gbody" id="gbody"></div>
       ${showBanner && !M.ads.ready() ? `<div class="adbar">${t('adBanner')} ${canSell() ? `<button data-gact="paywall">${t('removeAds')}</button>` : ''}</div>` : ''}
     </div>`;
@@ -3414,9 +3440,21 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
     M.ads.banner(showBanner);
     if (!G.done) startTimer();
     const kind = { sudoku: 'sud', signs: 'sig', pic: 'pic', bridges: 'bri', stars: 'sta' }[G.kind];
+    updProgress();
     if (!S.coach[kind]) coach(kind);
   }
+  function goalText(g) {
+    if (g.kind === 'sudoku') return g.diff === 'mini' ? t('goalMini') : t('sudokuSub');
+    return t({ signs: 'signsSub', bridges: 'bridgesSub', stars: 'starsSub', pic: 'pictureSub' }[g.kind]);
+  }
+  function updProgress() {
+    const b = $('pb'); if (!b || !G) return;
+    const p = Math.round(progressOf(G) * 100);
+    b.style.width = p + '%'; $('pct').textContent = p ? t('donePct', { n: p }) : '';
+  }
+  const kindCode = k => ({ sudoku: 'sud', signs: 'sig', pic: 'pic', bridges: 'bri', stars: 'sta' }[k]);
   function gameAct(act, d) {
+    if (act === 'help') return coach(kindCode(G.kind));
     if (act === 'back') { save(); return go({ tab: G.daily ? (G.daily === todayKey() ? 'today' : 'stats') : 'play' }); }
     if (act === 'pause') return pauseTimer(!paused);
     if (act === 'paywall') return paywall(() => renderGame());
@@ -3542,6 +3580,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
     save();
     setTimeout(winSheet, G.kind === 'pic' ? 900 : 700);
   }
+  const rating = g => { const n = g.mistakes + g.hints; return n === 0 ? 3 : n <= 3 ? 2 : 1; };
   function winSheet() {
     const pic = G.kind === 'pic';
     const p = pic && G.picId ? PP.pictures.find(x => x.id === G.picId) : null;
@@ -3555,6 +3594,7 @@ table.st td.n { text-align: right; font-variant-numeric: tabular-nums; font-weig
       : `<button class="btn wide" data-sact="next">${t(G.picId ? 'again' : 'next')}</button><button class="btn ghost wide" data-sact="home">${t('backToday')}</button>`;
     sheet(`<h2 class="center">${t('solved')}</h2>
       ${pic ? `<div class="reveal-pic"><canvas id="wincv"></canvas></div>${name ? `<div class="center" style="font-weight:700;font-size:1.2rem">${esc(name)}</div>` : ''}` : ''}
+      <div class="center rate"><div class="rstars" aria-hidden="true">${'★'.repeat(rating(G))}<span>${'★'.repeat(3 - rating(G))}</span></div><div class="m">${t('rateNote')}</div></div>
       <div class="stats3"><div><b>${fmtTime(G.time)}</b><span>${t('time')}</span></div><div><b>${G.mistakes}</b><span>${t('mistakes')}</span></div><div><b>${G.hints}</b><span>${t('hintsUsed')}</span></div></div>
       ${extra}${G.daily && isToday && !S.remindAsked && !WEB ? `<div class="card flat"><div class="t" style="font-weight:700;margin-bottom:8px">${t('remindAsk')}</div><div class="seg wrap">${REMIND_TIMES.map(x => `<button data-sact="remind" data-v="${x}">${timeLabel(x)}</button>`).join('')}<button data-sact="remind" data-v="">${t('off')}</button></div></div>` : ''}${G.daily && done === 3 && isToday ? `<button class="btn ghost wide" data-sact="share">${ic.share}${t('shareSet')}</button>` : ''}
       ${nextBtn}`, {
